@@ -1,0 +1,139 @@
+- generic [ref=e9]:
+  - navigation [ref=e10]:
+    - generic [ref=e11]:
+      - link "DYFRAMO" [ref=e12] [cursor=pointer]:
+        - /url: "#hero"
+      - list [ref=e13]:
+        - listitem [ref=e14] [cursor=pointer]:
+          - link "Servicios" [ref=e15]:
+            - /url: "#services"
+        - listitem [ref=e16] [cursor=pointer]:
+          - link "Nosotros" [ref=e17]:
+            - /url: "#about"
+        - listitem [ref=e18] [cursor=pointer]:
+          - link "Contacto" [ref=e19]:
+            - /url: "#contact"
+      - link "Hablar con nosotros" [ref=e20] [cursor=pointer]:
+        - /url: "#contact"
+  - main [ref=e21]:
+    - generic [ref=e23]:
+      - generic [ref=e24]: Desarrollo · Diseño · Tecnología
+      - img "DyFraMo" [ref=e26]
+      - heading "Soluciones digitales que escalan" [level=1] [ref=e27]
+      - paragraph [ref=e28]: Desarrollo de sistemas, webs y soluciones tecnológicas pensadas para crecer con tu negocio.
+      - generic [ref=e29]:
+        - link "Contactanos" [ref=e30] [cursor=pointer]:
+          - /url: "#contact"
+        - link "Ver servicios" [ref=e31] [cursor=pointer]:
+          - /url: "#services"
+      - generic [ref=e33]: SCROLL
+    - generic [ref=e36]:
+      - generic [ref=e37]:
+        - generic [ref=e38]: Lo que hacemos
+        - heading "Nuestros Servicios" [level=2] [ref=e39]
+      - generic [ref=e40]:
+        - generic [ref=e41]:
+          - img [ref=e43]
+          - heading "Desarrollo Web" [level=3] [ref=e45]
+          - paragraph [ref=e46]: Sitios y plataformas modernas, rápidas y optimizadas para convertir visitantes en clientes.
+          - text: React · Next.js · Vite
+        - generic [ref=e47]:
+          - img [ref=e49]
+          - heading "Sistemas a Medida" [level=3] [ref=e51]
+          - paragraph [ref=e52]: Soluciones diseñadas específicamente para tu negocio, desde la base hasta el despliegue.
+          - text: Node.js · Python · SQL
+        - generic [ref=e53]:
+          - img [ref=e55]
+          - heading "Apps & Integraciones" [level=3] [ref=e57]
+          - paragraph [ref=e58]: Automatización, APIs y herramientas conectadas que eliminan trabajo manual y escalan.
+          - text: APIs · Webhooks · Bots
+        - generic [ref=e59]:
+          - img [ref=e61]
+          - heading "Soporte & Mantenimiento" [level=3] [ref=e63]
+          - paragraph [ref=e64]: Acompañamiento técnico continuo para que tu producto funcione y mejore constantemente.
+          - text: Monitoring · Updates · Fixes
+    - generic [ref=e66]:
+      - generic [ref=e67]:
+        - generic [ref=e68]:
+          - generic [ref=e69]: 100%
+          - generic [ref=e70]: Proyectos a medida
+        - generic [ref=e71]:
+          - generic [ref=e72]: 24/7
+          - generic [ref=e73]: Soporte disponible
+        - generic [ref=e74]:
+          - generic [ref=e75]: ∞
+          - generic [ref=e76]: Escalabilidad
+      - generic [ref=e77]:
+        - generic [ref=e78]:
+          - generic [ref=e79]: Quiénes somos
+          - heading "Por qué elegir DyFraMo" [level=2] [ref=e80]
+          - paragraph [ref=e81]: En DyFraMo combinamos diseño, tecnología y estrategia para crear soluciones digitales que realmente funcionan.
+          - paragraph [ref=e82]: "No vendemos productos genéricos: analizamos cada negocio y construimos herramientas pensadas para crecer y escalar."
+          - list [ref=e83]:
+            - listitem [ref=e84]: Soluciones 100% a medida para tu negocio
+            - listitem [ref=e87]: Tecnología moderna y escalable
+            - listitem [ref=e90]: Comunicación clara y acompañamiento continuo
+        - generic [ref=e95]:
+          - generic [ref=e101]: enfoque.js
+          - generic [ref=e102]:
+            - generic [ref=e103]: // Cómo trabajamos
+            - generic [ref=e104]:
+              - text: function construirSolucion
+              - generic [ref=e105]: "(cliente) {"
+            - generic [ref=e106]: const req = analizar(cliente);
+            - generic [ref=e107]: "const sol = diseñar({ calidad: \"máxima\"});"
+            - generic [ref=e108]:
+              - text: deploy
+              - generic [ref=e109]: "(sol, {"
+            - generic [ref=e110]: "soporte: true,"
+            - generic [ref=e111]: "});"
+            - generic [ref=e112]: "}"
+            - generic [ref=e113]: // Codo a codo con cada cliente
+    - generic [ref=e115]:
+      - generic [ref=e116]:
+        - generic [ref=e117]: Contacto
+        - heading "Hablemos de tu proyecto" [level=2] [ref=e118]
+      - generic [ref=e119]:
+        - generic [ref=e120]:
+          - paragraph [ref=e121]: Contanos tu idea y vemos cómo podemos ayudarte a llevarla al siguiente nivel.
+          - generic [ref=e122]:
+            - generic [ref=e123]:
+              - img [ref=e125]
+              - generic [ref=e127]:
+                - generic [ref=e128]: Email
+                - generic [ref=e129]: contacto@dyframo.com
+            - generic [ref=e130]:
+              - img [ref=e132]
+              - generic [ref=e134]:
+                - generic [ref=e135]: WhatsApp
+                - generic [ref=e136]: Escribinos directo
+            - generic [ref=e137]:
+              - img [ref=e139]
+              - generic [ref=e142]:
+                - generic [ref=e143]: Ubicación
+                - generic [ref=e144]: Argentina
+        - generic [ref=e145]:
+          - textbox "Nombre" [ref=e146]: Test Claude
+          - textbox "Email" [ref=e147]: test@dyframo.com
+          - textbox "Contanos tu idea..." [ref=e148]: Este es un mensaje de prueba para verificar que el formulario de contacto funciona correctamente.
+          - generic [ref=e163]:
+            - img [ref=e164]
+            - text: Hubo un error. Intentá de nuevo o escribinos directo.
+          - button "Enviar mensaje" [ref=e149]
+  - contentinfo [ref=e150]:
+    - generic [ref=e151]:
+      - generic [ref=e152]:
+        - link "DYFRAMO" [ref=e153] [cursor=pointer]:
+          - /url: "#hero"
+        - paragraph [ref=e154]: Soluciones digitales a medida
+      - list [ref=e155]:
+        - listitem [ref=e156]:
+          - link "Servicios" [ref=e157] [cursor=pointer]:
+            - /url: "#services"
+        - listitem [ref=e158]:
+          - link "Nosotros" [ref=e159] [cursor=pointer]:
+            - /url: "#about"
+        - listitem [ref=e160]:
+          - link "Contacto" [ref=e161] [cursor=pointer]:
+            - /url: "#contact"
+      - paragraph [ref=e162]: © 2026 DyFraMo. Todos los derechos reservados.

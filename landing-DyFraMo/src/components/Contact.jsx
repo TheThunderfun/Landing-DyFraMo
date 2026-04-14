@@ -1,4 +1,10 @@
 import { motion } from "framer-motion";
+import { useState } from "react";
+import emailjs from "@emailjs/browser";
+
+const SERVICE_ID  = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+const PUBLIC_KEY  = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
 const MailIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5">
@@ -31,6 +37,29 @@ const inputClass = `w-full bg-white/[0.03] border border-white/10 rounded-xl px-
   transition-all duration-300`;
 
 export default function Contact() {
+  const [status, setStatus] = useState("idle"); // idle | loading | success | error
+  const [fields, setFields] = useState({ from_name: "", from_email: "", message: "" });
+
+  const handleChange = (e) => {
+    setFields((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setStatus("loading");
+
+    try {
+      await emailjs.send(SERVICE_ID, TEMPLATE_ID, fields, { publicKey: PUBLIC_KEY });
+      setStatus("success");
+      setFields({ from_name: "", from_email: "", message: "" });
+    } catch (err) {
+      console.error("EmailJS error status:", err?.status);
+      console.error("EmailJS error text:", err?.text);
+      console.error("EmailJS error full:", JSON.stringify(err));
+      setStatus("error");
+    }
+  };
+
   return (
     <section id="contact" className="py-32 px-6">
       <div className="max-w-6xl mx-auto">
@@ -90,35 +119,79 @@ export default function Contact() {
 
           {/* Form */}
           <motion.form
+            onSubmit={handleSubmit}
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="bg-white/[0.03] backdrop-blur-xl p-8 rounded-2xl
-              border border-white/10 space-y-5"
+            className="bg-white/[0.03] backdrop-blur-xl p-8 rounded-2xl border border-white/10 space-y-5"
           >
             <input
               type="text"
+              name="from_name"
               placeholder="Nombre"
+              required
+              value={fields.from_name}
+              onChange={handleChange}
               className={inputClass}
             />
             <input
               type="email"
+              name="from_email"
               placeholder="Email"
+              required
+              value={fields.from_email}
+              onChange={handleChange}
               className={inputClass}
             />
             <textarea
               rows={4}
+              name="message"
               placeholder="Contanos tu idea..."
+              required
+              value={fields.message}
+              onChange={handleChange}
               className={`${inputClass} resize-none`}
             />
+
+            {/* Feedback de estado */}
+            {status === "success" && (
+              <div className="flex items-center gap-2 text-green-400 text-sm bg-green-400/10
+                border border-green-400/20 rounded-xl px-4 py-3">
+                <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                </svg>
+                ¡Mensaje enviado! Te respondemos pronto.
+              </div>
+            )}
+
+            {status === "error" && (
+              <div className="flex items-center gap-2 text-red-400 text-sm bg-red-400/10
+                border border-red-400/20 rounded-xl px-4 py-3">
+                <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+                </svg>
+                Hubo un error. Intentá de nuevo o escribinos directo.
+              </div>
+            )}
+
             <button
               type="submit"
+              disabled={status === "loading"}
               className="w-full bg-[#38BDF8] text-black px-6 py-3.5 rounded-xl font-semibold
                 hover:shadow-[0_0_40px_rgba(56,189,248,0.4)] hover:bg-cyan-300
-                transition-all duration-300 active:scale-[0.98]"
+                transition-all duration-300 active:scale-[0.98]
+                disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:shadow-none"
             >
-              Enviar mensaje
+              {status === "loading" ? (
+                <span className="flex items-center justify-center gap-2">
+                  <svg className="w-4 h-4 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                  </svg>
+                  Enviando...
+                </span>
+              ) : "Enviar mensaje"}
             </button>
           </motion.form>
 
